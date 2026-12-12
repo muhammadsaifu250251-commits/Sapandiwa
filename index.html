@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1c2b33"><meta name="description" content="Span — เกมสร้างสะพานแนววิศวกรรม เรียนรู้แรงดึง แรงอัด และโครงถัก"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22><text y=%228%22 font-size=%228%22>🌉</text></svg>">
+<title>Span — เกมสร้างสะพาน</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Span — เกมสร้างสะพาน <small style="font-weight:400;opacity:.6">v1.0</small></h1>
+<div id="tip" class="tip"><b>วิธีเล่น:</b> เลือกวัสดุ แล้วลากเชื่อมจุดบนกริด ต้องวาง <b>ถนน</b> ให้รถวิ่ง และใช้ไม้ เหล็ก สายเคเบิลเป็นโครงรับแรง (สายเคเบิลรับแรงดึงอย่างเดียว) กด “ทดสอบ” เมื่อพร้อม ส้ม/แดง = ถูกดึง, น้ำเงิน = ถูกอัด ยิ่งสีเข้มยิ่งใกล้หัก <button id="bTip">เข้าใจแล้ว</button></div>
+<div class="bar"><select id="lv" aria-label="เลือกด่าน"></select><span id="mats" class="bar" style="margin:0"></span>
+<button id="bErase">ลบ (E)</button><button id="bUndo">ย้อนกลับ (Z)</button><button id="bClear">ล้างทั้งหมด</button><button id="bLearn">เรียนรู้</button></div>
+<div class="bar"><span>งบเหลือ ฿<b id="bud">0</b></span><span id="peak" hidden>แรงสูงสุด <b id="pk">0</b>%</span><span class="sp"></span>
+<button id="bHint">คำใบ้</button><button id="bPause">พัก</button><button id="bSlow">ช้า: ปิด</button><button id="bSnd">เสียง: เปิด</button><button id="bShare">แชร์</button><button id="bImp">นำเข้า</button><button id="bShot">บันทึกภาพ</button><button id="bTest" class="go">ทดสอบ (Space)</button></div>
+<canvas id="c" width="900" height="500"></canvas>
+<div id="msg"></div><div id="rep" class="tip" hidden></div><button id="bNext" hidden>ด่านต่อไป</button><p style="opacity:.65;font-size:.85rem">Span v1.0 · เล่นได้ทั้งนิ้วและ Apple Pencil · ความคืบหน้าและสะพานบันทึกในเบราว์เซอร์นี้ · <a href="#" id="rst">ล้างความคืบหน้า</a></p>
+</main>
+<div id="learn" class="ov" hidden role="dialog" aria-label="หลักการวิศวกรรมในเกม"><div class="card">
+<h2>หลักการวิศวกรรมในเกม</h2>
+<svg viewBox="0 0 240 115" width="100%" style="max-width:320px" aria-label="โครงถักสามเหลี่ยม"><g stroke-width="6" stroke-linecap="round" fill="none"><path d="M20 95L120 25L220 95" stroke="#3b82f6"/><path d="M20 95H220" stroke="#f97316"/></g><path d="M120 2V20" stroke="currentColor" stroke-width="3"/><path d="M113 14L120 23L127 14" fill="currentColor"/><g font-size="11" fill="currentColor"><text x="40" y="55">อัด</text><text x="182" y="55">อัด</text><text x="108" y="112">ดึง</text></g></svg>
+<h3>แรงดึง (Tension)</h3><p>คานถูกยืดออก แสดงเป็นสีส้มถึงแดง สายเคเบิลรับได้เฉพาะแรงดึง เพราะเมื่อถูกบีบมันจะหย่อนลง</p>
+<h3>แรงอัด (Compression)</h3><p>คานถูกบีบ แสดงเป็นสีน้ำเงิน ยิ่งเข้มยิ่งใกล้หัก (เกมนี้จำลองแบบง่าย ไม่รวมการโก่งงอของคานยาว)</p>
+<h3>ทำไมต้องสามเหลี่ยม</h3><p>รูปสี่เหลี่ยมที่ต่อด้วยจุดหมุนบิดเบี้ยวได้ แต่สามเหลี่ยมเปลี่ยนรูปไม่ได้ถ้าความยาวด้านคงที่ โครงถัก (truss) จึงต่อสามเหลี่ยมเป็นแถว</p>
+<h3>ค่าเผื่อความปลอดภัย (Safety factor)</h3><p>คือความสามารถที่รับได้ ÷ แรงที่เกิดจริง ถ้าได้ 1.0 แปลว่าเฉียดจะหัก วิศวกรจริงต้องเผื่อให้มากกว่า 1 เสมอ เพราะน้ำหนักจริงและคุณภาพวัสดุไม่แน่นอน</p>
+<h3>ความแข็งแรง กับ ต้นทุน</h3><p>เหล็กแข็งแรงกว่าไม้แต่แพงกว่า ดีไซน์ที่ดีคือใช้วัสดุแข็งในจุดที่รับแรงมาก และใช้วัสดุถูกในจุดที่รับน้อย</p>
+<h3>เกมคำนวณอย่างไร</h3><p>คานแต่ละอันคือเส้นที่พยายามรักษาความยาวเดิม (วิธี Verlet) ค่าความเครียด = (ยาวตอนนี้ − ยาวเดิม) ÷ ยาวเดิม ถ้าเกินขีดจำกัดของวัสดุ คานจะหัก</p>
+<button id="bCloseLearn" class="go">ปิด</button></div></div>
+<script src="game.js"></script>
+</body>
+</html>
